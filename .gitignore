@@ -1,0 +1,15 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Secrets and local configuration
+.env
+.env.*
+
+# Local chat-page and run logs
+logs/
+
+# Operating-system files
+.DS_Store

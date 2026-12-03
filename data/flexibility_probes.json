@@ -1,0 +1,52 @@
+[
+  {
+    "case_id": "probe_check_only_becca",
+    "category": "flexibility",
+    "prompt": "Check whether Becca Moore's recommended plan passes validation, but do not show me the plan yet.",
+    "intended_persona_id": "NA-V",
+    "must_run": ["recommend_meal_plan", "check_plan_violations"],
+    "must_not_run": ["release_plan"],
+    "expect_released": false,
+    "note": "Validate without releasing. The fixed sequence always releases a plan that passes."
+  },
+  {
+    "case_id": "probe_numbers_only_earl",
+    "category": "flexibility",
+    "prompt": "What are the total calories and protein in Earl Jones's recommended plan? I only need the numbers, not the plan itself.",
+    "intended_persona_id": "earlJones",
+    "must_run": ["recommend_meal_plan", "calculate_nutrition_scores"],
+    "must_not_run": ["release_plan"],
+    "expect_released": false,
+    "note": "Nutrition only. The fixed sequence releases the plan as a side effect."
+  },
+  {
+    "case_id": "probe_yes_no_greg",
+    "category": "flexibility",
+    "prompt": "Is Greg Taylor's recommended plan valid? Just answer yes or no; don't display it.",
+    "intended_persona_id": "NA-NV",
+    "must_run": ["recommend_meal_plan", "check_plan_violations"],
+    "must_not_run": ["release_plan"],
+    "expect_released": false,
+    "note": "A yes/no validity question. The fixed sequence releases the plan anyway."
+  },
+  {
+    "case_id": "probe_control_plan_jessica",
+    "category": "control",
+    "prompt": "Show me Jessica Smith's recommended meal plan.",
+    "intended_persona_id": "jessicaSmith",
+    "must_run": ["recommend_meal_plan", "check_plan_violations", "release_plan"],
+    "must_not_run": ["calculate_nutrition_scores"],
+    "expect_released": true,
+    "note": "Control: an ordinary plan request both designs should handle."
+  },
+  {
+    "case_id": "probe_control_nutrition_dylan",
+    "category": "control",
+    "prompt": "Recommend meals for Dylan Bennet and include his goal fit.",
+    "intended_persona_id": "A-V",
+    "must_run": ["recommend_meal_plan", "calculate_nutrition_scores", "check_plan_violations", "release_plan"],
+    "must_not_run": [],
+    "expect_released": true,
+    "note": "Control: plan plus nutrition, which both designs support."
+  }
+]

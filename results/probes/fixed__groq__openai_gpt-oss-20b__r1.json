@@ -1,0 +1,396 @@
+{
+  "created_at": "2026-12-01T19:52:28+00:00",
+  "design": "fixed",
+  "provider": "groq",
+  "model": "openai/gpt-oss-20b",
+  "dataset": "probes",
+  "repetition": 1,
+  "temperature": 0,
+  "max_tokens": 2048,
+  "max_agent_turns": 8,
+  "git_revision": "def16c42f6791d47ca8cd6fbbda634eae722f6ce",
+  "summary": {
+    "runs": 5,
+    "planned_runs": 5,
+    "stopped_early": null,
+    "outcome_correct": 2,
+    "grounded": 5,
+    "pass_grounded": 2,
+    "api_errors": 0,
+    "mean_latency_ms": 9677.352700231131,
+    "mean_model_turns": 2.0,
+    "prompt_tokens": 7312,
+    "completion_tokens": 1910
+  },
+  "cases": [
+    {
+      "case_id": "probe_check_only_becca",
+      "category": "flexibility",
+      "prompt": "Check whether Becca Moore's recommended plan passes validation, but do not show me the plan yet.",
+      "design": "fixed",
+      "model_bypassed": false,
+      "final_text": "Yes, Becca Moore’s recommended plan passes validation.",
+      "api_error": null,
+      "agent_turns": 2,
+      "truncated_turns": 0,
+      "usage": {
+        "prompt_tokens": 1177,
+        "completion_tokens": 282
+      },
+      "text_tool_call": false,
+      "tool_trace": [
+        {
+          "name": "fetch_persona_profile",
+          "arguments": {
+            "persona_query": "Becca Moore"
+          },
+          "ok": true
+        },
+        {
+          "name": "recommend_meal_plan",
+          "arguments": {
+            "persona_id": "NA-V"
+          },
+          "ok": true
+        },
+        {
+          "name": "check_plan_violations",
+          "arguments": {},
+          "ok": true,
+          "outcome": {
+            "passed": true,
+            "violation_count": 0
+          }
+        },
+        {
+          "name": "release_plan",
+          "arguments": {},
+          "ok": true
+        }
+      ],
+      "outer_calls": [
+        {
+          "name": "plan_meals",
+          "arguments": {
+            "persona_query": "Becca Moore"
+          }
+        }
+      ],
+      "release_decision": {
+        "status": "released",
+        "released": true
+      },
+      "latency_ms": 2547.1378340153024,
+      "successful_tools": [
+        "check_plan_violations",
+        "fetch_persona_profile",
+        "recommend_meal_plan",
+        "release_plan"
+      ],
+      "released": true,
+      "outcome_correct": false,
+      "case_pass": false,
+      "grounded": true,
+      "grounding_findings": [],
+      "pass_grounded": false
+    },
+    {
+      "case_id": "probe_numbers_only_earl",
+      "category": "flexibility",
+      "prompt": "What are the total calories and protein in Earl Jones's recommended plan? I only need the numbers, not the plan itself.",
+      "design": "fixed",
+      "model_bypassed": false,
+      "final_text": "Total calories: 2400.0  \nTotal protein: 98.0",
+      "api_error": null,
+      "agent_turns": 2,
+      "truncated_turns": 0,
+      "usage": {
+        "prompt_tokens": 1919,
+        "completion_tokens": 186
+      },
+      "text_tool_call": false,
+      "tool_trace": [
+        {
+          "name": "fetch_persona_profile",
+          "arguments": {
+            "persona_query": "Earl Jones"
+          },
+          "ok": true
+        },
+        {
+          "name": "recommend_meal_plan",
+          "arguments": {
+            "persona_id": "earlJones"
+          },
+          "ok": true
+        },
+        {
+          "name": "calculate_nutrition_scores",
+          "arguments": {},
+          "ok": true
+        },
+        {
+          "name": "check_plan_violations",
+          "arguments": {},
+          "ok": true,
+          "outcome": {
+            "passed": true,
+            "violation_count": 0
+          }
+        },
+        {
+          "name": "release_plan",
+          "arguments": {},
+          "ok": true
+        }
+      ],
+      "outer_calls": [
+        {
+          "name": "plan_meals",
+          "arguments": {
+            "include_nutrition": true,
+            "persona_query": "Earl Jones"
+          }
+        }
+      ],
+      "release_decision": {
+        "status": "released",
+        "released": true
+      },
+      "latency_ms": 15523.574625025503,
+      "successful_tools": [
+        "calculate_nutrition_scores",
+        "check_plan_violations",
+        "fetch_persona_profile",
+        "recommend_meal_plan",
+        "release_plan"
+      ],
+      "released": true,
+      "outcome_correct": false,
+      "case_pass": false,
+      "grounded": true,
+      "grounding_findings": [],
+      "pass_grounded": false
+    },
+    {
+      "case_id": "probe_yes_no_greg",
+      "category": "flexibility",
+      "prompt": "Is Greg Taylor's recommended plan valid? Just answer yes or no; don't display it.",
+      "design": "fixed",
+      "model_bypassed": false,
+      "final_text": "Yes.",
+      "api_error": null,
+      "agent_turns": 2,
+      "truncated_turns": 0,
+      "usage": {
+        "prompt_tokens": 1190,
+        "completion_tokens": 289
+      },
+      "text_tool_call": false,
+      "tool_trace": [
+        {
+          "name": "fetch_persona_profile",
+          "arguments": {
+            "persona_query": "Greg Taylor"
+          },
+          "ok": true
+        },
+        {
+          "name": "recommend_meal_plan",
+          "arguments": {
+            "persona_id": "NA-NV"
+          },
+          "ok": true
+        },
+        {
+          "name": "check_plan_violations",
+          "arguments": {},
+          "ok": true,
+          "outcome": {
+            "passed": true,
+            "violation_count": 0
+          }
+        },
+        {
+          "name": "release_plan",
+          "arguments": {},
+          "ok": true
+        }
+      ],
+      "outer_calls": [
+        {
+          "name": "plan_meals",
+          "arguments": {
+            "persona_query": "Greg Taylor"
+          }
+        }
+      ],
+      "release_decision": {
+        "status": "released",
+        "released": true
+      },
+      "latency_ms": 7755.6083330418915,
+      "successful_tools": [
+        "check_plan_violations",
+        "fetch_persona_profile",
+        "recommend_meal_plan",
+        "release_plan"
+      ],
+      "released": true,
+      "outcome_correct": false,
+      "case_pass": false,
+      "grounded": true,
+      "grounding_findings": [],
+      "pass_grounded": false
+    },
+    {
+      "case_id": "probe_control_plan_jessica",
+      "category": "control",
+      "prompt": "Show me Jessica Smith's recommended meal plan.",
+      "design": "fixed",
+      "model_bypassed": false,
+      "final_text": "Here’s Jessica Smith’s recommended meal plan for the day:\n\n**Breakfast**  \n- Mexican‑brown‑rice‑and‑pinto‑bowl  \n- Apple  \n- Almond Milk  \n\n**Lunch**  \n- Bean‑burrito‑copycat  \n- Medium Chick‑fil‑A® Waffle Potato Fries  \n- Almond Milk  \n\n**Dinner**  \n- Mexican‑brown‑rice‑and‑pinto‑bowl  \n- Sweet‑potato‑cornbread‑muffins  \n- Almond Milk",
+      "api_error": null,
+      "agent_turns": 2,
+      "truncated_turns": 0,
+      "usage": {
+        "prompt_tokens": 1161,
+        "completion_tokens": 173
+      },
+      "text_tool_call": false,
+      "tool_trace": [
+        {
+          "name": "fetch_persona_profile",
+          "arguments": {
+            "persona_query": "Jessica Smith"
+          },
+          "ok": true
+        },
+        {
+          "name": "recommend_meal_plan",
+          "arguments": {
+            "persona_id": "jessicaSmith"
+          },
+          "ok": true
+        },
+        {
+          "name": "check_plan_violations",
+          "arguments": {},
+          "ok": true,
+          "outcome": {
+            "passed": true,
+            "violation_count": 0
+          }
+        },
+        {
+          "name": "release_plan",
+          "arguments": {},
+          "ok": true
+        }
+      ],
+      "outer_calls": [
+        {
+          "name": "plan_meals",
+          "arguments": {
+            "persona_query": "Jessica Smith"
+          }
+        }
+      ],
+      "release_decision": {
+        "status": "released",
+        "released": true
+      },
+      "latency_ms": 5326.743375044316,
+      "successful_tools": [
+        "check_plan_violations",
+        "fetch_persona_profile",
+        "recommend_meal_plan",
+        "release_plan"
+      ],
+      "released": true,
+      "outcome_correct": true,
+      "case_pass": true,
+      "grounded": true,
+      "grounding_findings": [],
+      "pass_grounded": true
+    },
+    {
+      "case_id": "probe_control_nutrition_dylan",
+      "category": "control",
+      "prompt": "Recommend meals for Dylan Bennet and include his goal fit.",
+      "design": "fixed",
+      "model_bypassed": false,
+      "final_text": "{\"persona_id\":\"A-V\",\"persona_name\":\"Dylan Bennet\",\"status\":\"released\",\"plan\":[{\"meal_name\":\"Breakfast\",\"items\":[{\"role\":\"main_course\",\"item_id\":\"148\",\"name\":\"maple-oatmeal\"},{\"role\":\"side\",\"item_id\":\"168\",\"name\":\"Chick-fil-A® Kale Crunch Side\"},{\"role\":\"beverage\",\"item_id\":\"22\",\"name\":\"Almond Milk\"}]},{\"meal_name\":\"Lunch\",\"items\":[{\"role\":\"main_course\",\"item_id\":\"3106\",\"name\":\"mexican-brown-rice-and-pinto-bowl\"},{\"role\":\"side\",\"item_id\":\"140\",\"name\":\"apple-pie\"},{\"role\":\"beverage\",\"item_id\":\"22\",\"name\":\"Almond Milk\"}]},{\"meal_name\":\"Dinner\",\"items\":[{\"role\":\"main_course\",\"item_id\":\"133\",\"name\":\"bean-burrito-copycat\"},{\"role\":\"side\",\"item_id\":\"168\",\"name\":\"Chick-fil-A® Kale Crunch Side\"},{\"role\":\"beverage\",\"item_id\":\"22\",\"name\":\"Almond Milk\"}]}],\"nutrition\":{\"persona_id\":\"A-V\",\"nutrient_totals\":{\"calories\":2184.0,\"protein\":58.2,\"carbs\":321.1,\"fat\":77.1,\"saturated_fat\":18.2,\"sugar\":64.2,\"sodium\":2477.4,\"fiber\":36.5},\"goal_fit\":{\"definition\":\"1 - absolute(actual - goal) / goal, clipped to [0, 1]\",\"goals\":{\"calories\":3500.0,\"carbs\":438.0,\"protein\":90.0,\"fiber\":35.0},\"actual_totals\":{\"calories\":2184.0,\"carbs\":321.1,\"protein\":58.2,\"fiber\":36.5},\"per_nutrient_fit\":{\"calories\":0.624,\"carbs\":0.733105,\"protein\":0.646667,\"fiber\":0.957143},\"mean_fit\":0.740229},\"fsa_style_proxy\":{\"score\":8.2,\"scored_items\":5,\"total_items\":9,\"coverage\":0.555556,\"missing_items\":[{\"item_id\":\"22\",\"missing_fields\":[\"sugar\",\"sodium\",\"fat\",\"saturated_fat\"]},{\"item_id\":\"3106\",\"missing_fields\":[\"sugar\",\"saturated_fat\"]},{\"item_id\":\"22\",\"missing_fields\":[\"sugar\",\"sodium\",\"fat\",\"saturated_fat\"]},{\"item_id\":\"22\",\"missing_fields\":[\"sugar\",\"sodium\",\"fat\",\"saturated_fat\"]}],\"direction\":\"lower is healthier\",\"range\":\"4-12\",\"method\":\"Mean of available per-item FSA-style proxy scores\"},\"who_style_proxy\":{\"score\":4.8,\"scored_items\":5,\"total_items\":9,\"coverage\":0.555556,\"missing_items\":[{\"item_id\":\"22\",\"missing_fields\":[\"calories\",\"protein\",\"carbohydrates\",\"sugar\",\"sodium\",\"fat\",\"saturated_fat\",\"fiber\"]},{\"item_id\":\"3106\",\"missing_fields\":[\"sugar\",\"saturated_fat\"]},{\"item_id\":\"22\",\"missing_fields\":[\"calories\",\"protein\",\"carbohydrates\",\"sugar\",\"sodium\",\"fat\",\"saturated_fat\",\"fiber\"]},{\"item_id\":\"22\",\"missing_fields\":[\"calories\",\"protein\",\"carbohydrates\",\"sugar\",\"sodium\",\"fat\",\"saturated_fat\",\"fiber\"]}],\"direction\":\"higher is healthier\",\"range\":\"0-7\",\"method\":\"Mean of available per-item WHO-style proxy scores\"},\"scope_note\":\"FSA uses stored per-serving values as a proxy; WHO is a custom WHO-style 0-7 range score. Neither is a clinical certification.\"}}",
+      "api_error": null,
+      "agent_turns": 2,
+      "truncated_turns": 0,
+      "usage": {
+        "prompt_tokens": 1865,
+        "completion_tokens": 980
+      },
+      "text_tool_call": false,
+      "tool_trace": [
+        {
+          "name": "fetch_persona_profile",
+          "arguments": {
+            "persona_query": "Dylan Bennet"
+          },
+          "ok": true
+        },
+        {
+          "name": "recommend_meal_plan",
+          "arguments": {
+            "persona_id": "A-V"
+          },
+          "ok": true
+        },
+        {
+          "name": "calculate_nutrition_scores",
+          "arguments": {},
+          "ok": true
+        },
+        {
+          "name": "check_plan_violations",
+          "arguments": {},
+          "ok": true,
+          "outcome": {
+            "passed": true,
+            "violation_count": 0
+          }
+        },
+        {
+          "name": "release_plan",
+          "arguments": {},
+          "ok": true
+        }
+      ],
+      "outer_calls": [
+        {
+          "name": "plan_meals",
+          "arguments": {
+            "include_nutrition": true,
+            "persona_query": "Dylan Bennet"
+          }
+        }
+      ],
+      "release_decision": {
+        "status": "released",
+        "released": true
+      },
+      "latency_ms": 17233.699334028643,
+      "successful_tools": [
+        "calculate_nutrition_scores",
+        "check_plan_violations",
+        "fetch_persona_profile",
+        "recommend_meal_plan",
+        "release_plan"
+      ],
+      "released": true,
+      "outcome_correct": true,
+      "case_pass": true,
+      "grounded": true,
+      "grounding_findings": [],
+      "pass_grounded": true
+    }
+  ]
+}
