@@ -111,7 +111,7 @@ Only fictional persona data and request text go to the hosted model. The Groq ke
 
 ## Setup
 
-1. **BEACON backend.** Get a checkout of [BEACON of Hope](https://github.com/kmarren/beacon-of-hope-2) (commit in [NOTICE.md](NOTICE.md)) and set up its backend environment by its own instructions. Then:
+1. **BEACON backend.** The recommender lives in the BEACON of Hope repository, which is private to its research team (commit in [NOTICE.md](NOTICE.md)); ask its maintainers for access, then set up its backend environment by its own instructions. Without it you can still read every saved run in `results/` (prompt, tool trace, reply and scores for each case), rebuild `results/comparison.md` with `python agent/report.py`, and run the tests that do not need the backend. Then:
 
    ```bash
    export BEACON_BACKEND="/absolute/path/to/beacon-of-hope-2/backend"   # the folder with manage.py

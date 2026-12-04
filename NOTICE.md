@@ -8,7 +8,7 @@ At runtime, `agent/beacon_adapter.py` imports the local BEACON backend selected 
 `BEACON_BACKEND` and calls its existing Knapsack recommender and nutrition code.
 The checkout used for the saved results was:
 
-- BEACON repository: <https://github.com/kmarren/beacon-of-hope-2>
+- BEACON repository: <https://github.com/kmarren/beacon-of-hope-2> (private; access through its maintainers)
 - Commit: `7ebe3ae94d86dd6a4e9fc93ccc4734d549a531c4`
 
 Install and use BEACON under its own terms and setup instructions.
