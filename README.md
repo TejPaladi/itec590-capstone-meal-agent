@@ -6,6 +6,14 @@
 
 This is the capstone project for ITEC 590 (Applied Agentic AI). All personas are fictional, and this is not medical advice.
 
+> **Running it: what you need.**
+>
+> - **BEACON backend (local setup).** The recommender comes from the BEACON of Hope backend, a private research repository that is not included here. Without it, the chat page and new evaluation runs cannot start. The demo video shows the agent running end to end.
+> - **What works without it.** Every saved run is in `results/`, with each case's prompt, tool trace, reply and scores. `python agent/report.py` rebuilds the results tables from them, and `python -m unittest discover -s tests` runs the offline tests.
+> - **API key.** A free Groq key for the hosted model, set in the terminal with `export GROQ_API_KEY=...` and never written to a file. Without a key, the chat page offers only the local model (Ollama, `granite4:3b`).
+>
+> Full steps: [Setup](#setup) and [Run](#run).
+
 ## Key findings
 
 - **Code-owned steps beat a better model.** The fixed sequence with gpt-oss-20b reached the right end state on 98% of requests, both on the 42 development requests and on 42 reworded held-out requests. The agentic design reached 81% with the same model and 86% with local Granite 4 3B.
